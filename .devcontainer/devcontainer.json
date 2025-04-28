@@ -1,0 +1,14 @@
+{
+  "name": "Hardware Tools",
+  "image": "ubuntu:latest",
+  "postCreateCommand": "apt update && apt install -y curl git iverilog",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "wavetrace.wavetrace",
+        "mshr-h.VerilogHDL",
+        "yuyichao.digitaljs"
+      ]
+    }
+  }
+}
