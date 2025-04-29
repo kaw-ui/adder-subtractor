@@ -3,7 +3,7 @@
 cd tests
 iverilog -o tb top_tb.v ../*.v
 rm -f top.out
-./tb > top.out
+./tb | grep -v '$finish called' > top.out
 
 if awk '
     /\/\*/ { in_comment=1 }
@@ -28,4 +28,3 @@ else
     echo "ERRO: usar operador ternário!"
     exit 1
 fi
-
