@@ -1,7 +1,5 @@
 {
-  "name": "Hardware Tools",
-  "image": "ubuntu:latest",
-  "postCreateCommand": "apt update && apt install -y curl git iverilog",
+  "postCreateCommand": "sudo apt update && sudo apt install -y iverilog",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -10,5 +8,5 @@
         "yuyichao.digitaljs"
       ]
     }
-  }
+  }  
 }
