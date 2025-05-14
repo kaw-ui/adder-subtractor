@@ -1,15 +1,13 @@
-# Implementando uma função simples usando a expansão de Shannon
+# Convertendo uma função lógica de POS para SOP
 
-Implemente a função f(x, y, z) = Σm(1, 4, 5, 7) usando a expansão de Shannon em qualquer uma das variáveis:
+Considere a função lógica a seguir, implementada na forma canônica de POS
 
 ```verilog
 module top (
-    input x, y, z, 
-    output f;
-    assign f =   ?    :    ;
+    input x, y, z,
+    output f);
+    assign f = (~x | ~y | ~z) & (~x | ~y | z) & (x | ~y | z) & (~x | y | ~z);
 endmodule
 ```
 
-# Referências
-
-- https://g.co/kgs/98fvDXd
+Obtenha uma [implementação](top.v) equivalente na forma SOP, sem o uso de parênteses, seja na forma canônica ou simplificada. 
