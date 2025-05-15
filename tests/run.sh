@@ -1,29 +1,16 @@
-#!/bin/bash
-
 cd tests
-iverilog -o tb top_tb.v ../*.v
-rm -f top.out
-./tb | grep -v '$finish called' > top.out
+echo "Testando a $1ª função..." 
+iverilog -o tb tb_top$1.v ../top.v
+rm -f karn.out
+./tb | grep -v '$finish called' > karn.out
 
-if awk '
-    /module[[:space:]]/ { in_module = 1 }
-    /;/ && in_module { in_module = 0; next }
-    in_module { next }
-    { code = code $0 "\n" }
-    END { if (code ~ /\(/) exit 1; else exit 0 }
-' ../top.v; then
-    if diff top.out top.ok >/dev/null; then
-        echo "OK"
-        exit 0
-    else
-        echo "ERRO: saída incorreta"
-        echo "ESPERADA:"
-        cat top.ok
-        echo "OBTIDA:"
-        cat top.out
-        exit 1
-    fi
+if diff karn.out karn$1.ok >/dev/null; then
+    echo "OK"
 else
-    echo "ERRO: usar a forma SOP sem parênteses!"
+    echo "ERRO: saída incorreta"
+    echo "ESPERADA:"
+    cat karn$1.ok
+    echo "OBTIDA:"
+    cat karn.out
     exit 1
 fi
